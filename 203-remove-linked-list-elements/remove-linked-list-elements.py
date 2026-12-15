@@ -1,16 +1,19 @@
-# Definition for singly-linked list.
-# class ListNode:
-#     def __init__(self, val=0, next=None):
-#         self.val = val
-#         self.next = next
 class Solution:
-    def removeElements(self, head: ListNode | None, val: int) -> ListNode | None:
+    def removeElements(self, head, val):
+
+        # Remove elements from beginning
         while head and head.val == val:
             head = head.next
-        current = head
-        while current and current.next:
-            if current.next.val == val:
-                current.next = current.next.next
+
+        # Start checking remaining nodes
+        temp = head
+
+        while temp and temp.next:
+
+            if temp.next.val == val:
+                temp.next = temp.next.next
+
             else:
-                current = current.next
+                temp = temp.next
+
         return head
