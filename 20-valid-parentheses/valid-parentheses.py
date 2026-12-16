@@ -9,8 +9,7 @@ class Solution:
             else:
                 if len(stack) == 0:
                     return False
-
-                top = stack.pop()
+                top = stack.pop() #define top here
 
                 if i == ')' and top != '(':
                     return False
